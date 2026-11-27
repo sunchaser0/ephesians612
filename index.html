@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>St. John the Evangelist &amp; St Brendan Catholic Church — Church Office</title>
+<meta name="description" content="Digital community transmission of the Word of the Lord from St. John the Evangelist and St Brendan Catholic Church, South Africa. Scripture from the Letter to the Ephesians.">
+<meta name="theme-color" content="#0000AA">
+<meta property="og:type" content="website">
+<meta property="og:title" content="St. John the Evangelist &amp; St Brendan Catholic Church">
+<meta property="og:description" content="A digital transmission of the Word of the Lord to our community. Ephesians 6:12.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230000AA'/%3E%3Crect x='6' y='2' width='4' height='12' fill='%23FFFF55'/%3E%3Crect x='3' y='5' width='10' height='4' fill='%23FFFF55'/%3E%3C/svg%3E">
+<!-- Optional pixel font. If it cannot load, the page falls back to a monospace font. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&amp;display=swap" rel="stylesheet">
+
+<style>
+/* ---------- The 16-colour VGA palette (as used by TempleOS) ---------- */
+:root{
+  --black:#000000; --blue:#0000AA; --green:#00AA00; --cyan:#00AAAA;
+  --red:#AA0000;   --purple:#AA00AA; --brown:#AA5500; --lgray:#AAAAAA;
+  --dgray:#555555; --lblue:#5555FF; --lgreen:#55FF55; --lcyan:#55FFFF;
+  --lred:#FF5555;  --lpurple:#FF55FF; --yellow:#FFFF55; --white:#FFFFFF;
+  --font:'VT323','Courier New',Courier,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--blue); color:var(--white);
+  font:24px/1.3 var(--font); -webkit-text-size-adjust:100%;
+  text-rendering:optimizeSpeed;
+}
+a{color:var(--lcyan)}
+a:hover{background:var(--yellow);color:#000}
+:focus-visible{outline:4px solid var(--lgreen);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+canvas{image-rendering:pixelated;image-rendering:crisp-edges;display:block;max-width:100%}
+
+
+/* ---------- Windows ---------- */
+.wrap{max-width:1000px;margin:0 auto;padding:28px 14px 20px}
+.window{
+  --c:var(--cyan); --bd:#000; --sh:#000;
+  border:4px solid var(--c);background:#fff;color:#000;
+  box-shadow:8px 8px 0 #000;margin:0 0 40px;
+}
+.window.dark{background:#000;color:#fff;--bd:#fff;--sh:var(--dgray)}
+.title{
+  margin:0;background:var(--c);color:#000;font-weight:400;font-size:22px;
+  display:flex;justify-content:space-between;gap:12px;padding:0 8px;
+  text-transform:uppercase;letter-spacing:.06em;line-height:1.25;
+}
+.title>span{flex:1}
+.title>span:nth-child(2){text-align:center;flex:none}
+.title>span:last-child{text-align:right}
+.body{padding:18px 22px 22px}
+.body>:first-child{margin-top:0}
+.body>:last-child{margin-bottom:0}
+
+/* ---------- Buttons ---------- */
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin:22px 0 0}
+.btn{
+  font:inherit;font-size:22px;color:#000;background:var(--lgray);
+  border:3px solid var(--bd);padding:1px 14px;cursor:pointer;text-decoration:none;
+  display:inline-block;box-shadow:4px 4px 0 var(--sh);text-transform:uppercase;letter-spacing:.04em;
+}
+.btn:hover{background:var(--yellow);color:#000}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--sh)}
+.btn.primary{background:var(--lgreen)}
+.btn.primary:hover{background:var(--yellow)}
+
+/* ---------- Hero ---------- */
+#welcome{--c:var(--lcyan)}
+.masthead{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center}
+h1{
+  margin:0;color:var(--yellow);font-weight:400;text-transform:uppercase;
+  font-size:clamp(34px,6.2vw,60px);line-height:1;letter-spacing:.04em;
+}
+h1 span{display:block}
+h1 .sub{color:var(--lcyan);font-size:.46em;letter-spacing:.14em;margin-top:12px}
+.rule{border:0;border-top:6px double var(--lcyan);margin:22px 0}
+.verse-hero{
+  margin:0;padding:2px 0 2px 20px;border-left:8px solid var(--yellow);
+  font-size:clamp(26px,3.6vw,38px);line-height:1.2;
+}
+.verse-hero p{margin:0 0 10px}
+.verse-hero cite,.verse cite{font-style:normal;display:block}
+.verse-hero cite{color:var(--lcyan)}
+.cursor{display:inline-block;width:.5em;height:.9em;background:currentColor;vertical-align:-.1em;margin-left:6px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.mission{margin:0;font-size:1.05em;color:var(--lgray)}
+.mission strong{color:#fff;font-weight:400}
+
+/* ---------- The Word ---------- */
+#word{--c:var(--lgreen)}
+.eyebrow{margin:0 0 6px;color:var(--dgray);text-transform:uppercase;letter-spacing:.08em}
+.verse{margin:0;font-size:clamp(26px,3.6vw,36px);line-height:1.2;min-height:5.6em}
+.verse p{margin:0 0 10px}
+.verse cite{color:var(--red)}
+.typing::after{content:"";display:inline-block;width:.5em;height:.9em;background:#000;margin-left:4px;vertical-align:-.1em;animation:blink 1s steps(1) infinite}
+.note{color:var(--dgray);margin:16px 0 0;font-size:.9em}
+
+/* ---------- Armour ---------- */
+#armour{--c:var(--lpurple)}
+.armour-intro{margin:0 0 20px;font-size:1.1em}
+.armour-intro cite{color:var(--lcyan);font-style:normal}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;margin:0;padding:0;list-style:none}
+.card{border:3px solid var(--lgray);padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px}
+.sprite{height:84px;display:flex;align-items:flex-end}
+.card h3{margin:0;color:var(--yellow);font-weight:400;text-transform:uppercase;letter-spacing:.06em;font-size:1.05em}
+.card p{margin:0}
+.card cite{display:block;color:var(--lcyan);font-style:normal}
+
+/* ---------- Transmission ---------- */
+#transmission{--c:var(--lred)}
+.status{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin:0 0 14px;text-transform:uppercase;letter-spacing:.06em}
+.chip{display:inline-block;padding:0 10px;background:var(--red);color:#fff}
+.chip.on{background:var(--green)}
+.chip::before{content:"";display:inline-block;width:.6em;height:.6em;background:#fff;margin-right:8px;animation:blink 1.4s steps(1) infinite}
+.screen{position:relative;aspect-ratio:16/9;background:#000;border:4px solid var(--lgray);overflow:hidden}
+.screen iframe,.screen canvas{position:absolute;inset:0;width:100%;height:100%;border:0}
+.slate{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(86%,520px);
+  background:#000;border:6px double var(--yellow);padding:12px 18px;text-align:center;
+}
+.slate b{display:block;color:var(--yellow);font-weight:400;font-size:1.5em;letter-spacing:.1em}
+.slate span{display:block;color:#fff}
+.sched{margin:20px 0 0;padding:0;list-style:none}
+.sched li::before{content:"> ";color:var(--lgreen)}
+.sched li{margin:2px 0}
+.h3{color:var(--yellow);text-transform:uppercase;letter-spacing:.08em;margin:22px 0 4px;font-weight:400;font-size:1em}
+.linkrow{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0 0}
+
+/* ---------- Office ---------- */
+#office{--c:var(--cyan)}
+.doc{margin:0}
+.row{display:flex;align-items:baseline;gap:10px;margin:0 0 8px}
+.row dt{order:1;margin:0;white-space:nowrap;text-transform:uppercase;letter-spacing:.05em;color:var(--blue)}
+.row::before{content:"";order:2;flex:1;border-bottom:3px dotted var(--lgray);min-width:20px;transform:translateY(-5px)}
+.row dd{order:3;margin:0;text-align:right}
+.row dd span{display:block}
+.row dd .tba{color:var(--dgray)}
+.row dd a{color:var(--blue)}
+.row dd a:hover{background:var(--yellow);color:#000}
+
+/* ---------- Footer ---------- */
+footer.window{--c:var(--lgray);background:var(--lgray)}
+footer .body{text-align:center}
+footer p{margin:0 0 8px}
+footer .blessing{font-size:1.2em}
+footer small{font-size:.85em;color:#000}
+.noscript{background:var(--yellow);color:#000;padding:8px 14px;text-align:center}
+
+@media (max-width:700px){
+  body{font-size:22px}
+  .masthead{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .body{padding:14px 14px 18px}
+  .title>span:first-child,.title>span:last-child{display:none}
+  .title>span:nth-child(2){flex:1}
+  .row{flex-wrap:wrap}
+  .row::before{display:none}
+  .row dd{text-align:left;flex-basis:100%}
+  .verse-hero{padding-left:12px;border-left-width:6px}
+  .screen{aspect-ratio:4/3}
+  .slate{padding:6px 10px;border-width:4px;width:92%}
+  .slate b{font-size:1.15em}
+  .slate span{font-size:.85em;line-height:1.1}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .cursor,.typing::after,.chip::before{animation:none}
+}
+</style>
+</head>
+
+<body id="top">
+<noscript><div class="noscript">This site shows its best with JavaScript turned on (verse of the day, transmission and office details). The Word below is always here: Ephesians 6:12.</div></noscript>
+
+
+<main class="wrap">
+
+  <!-- ===================== WELCOME ===================== -->
+  <section id="welcome" class="window dark" tabindex="-1" aria-labelledby="h1">
+    <div class="title" aria-hidden="true"><span>≡</span><span>Welcome</span><span>Welcome.DD</span></div>
+    <div class="body">
+      <div class="masthead">
+        <canvas data-sprite="cross" data-scale="10" role="img" aria-label="Pixel-art golden cross"></canvas>
+        <h1 id="h1">
+          <span>St. John the Evangelist</span>
+          <span>&amp; St Brendan</span>
+          <span class="sub">Catholic Church · Church Office · South Africa</span>
+        </h1>
+      </div>
+
+      <hr class="rule">
+
+      <blockquote class="verse-hero">
+        <p>For our wrestling is not against flesh and blood; but against principalities and powers, against the rulers of the world of this darkness, against the spirits of wickedness in the high places.</p>
+        <cite>— Ephesians 6:12<span class="cursor" aria-hidden="true"></span></cite>
+      </blockquote>
+
+      <hr class="rule">
+
+      <p class="mission"><strong>Our goal is a digital transmission of the Word of the Lord to our community</strong> — into every home, onto every device, in every season. Read it. Pray it. Carry it with you.</p>
+
+      <p class="actions">
+        <a class="btn primary" href="#word">Hear the Word</a>
+        <a class="btn" href="#transmission">Join the transmission</a>
+        <a class="btn" href="#office">Church office</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================== THE WORD ===================== -->
+  <section id="word" class="window" tabindex="-1" aria-labelledby="word-h">
+    <h2 class="title" id="word-h"><span aria-hidden="true">≡</span><span>The Word</span><span aria-hidden="true">Word.DD</span></h2>
+    <div class="body">
+      <p class="eyebrow">Verse of the day · <span id="today">today</span></p>
+      <div id="verseLive" aria-atomic="true">
+        <blockquote class="verse">
+          <p><span id="verseText" aria-hidden="true">For by grace you are saved through faith, and that not of yourselves, for it is the gift of God; Not of works, that no man may glory.</span><span class="sr-only" id="verseSr"></span></p>
+          <cite id="verseRef" aria-hidden="true">— Ephesians 2:8–9</cite>
+        </blockquote>
+      </div>
+      <p class="actions">
+        <button class="btn primary" type="button" id="drawBtn">Draw a verse</button>
+      </p>
+      <p class="note">“Draw a verse” gives you a random reading from the Letter to the Ephesians, for reflection and prayer.</p>
+    </div>
+  </section>
+
+  <!-- ===================== ARMOUR ===================== -->
+  <section id="armour" class="window dark" tabindex="-1" aria-labelledby="armour-h">
+    <h2 class="title" id="armour-h"><span aria-hidden="true">≡</span><span>The Armour of God</span><span aria-hidden="true">Armour.DD</span></h2>
+    <div class="body">
+      <p class="armour-intro">Finally, brethren, be strengthened in the Lord, and in the might of his power. Put you on the armour of God, that you may be able to stand against the deceits of the devil. <cite>— Ephesians 6:10–11</cite></p>
+      <ul class="cards">
+        <li class="card">
+          <div class="sprite"><canvas data-sprite="belt" data-scale="6" aria-hidden="true"></canvas></div>
+          <h3>Truth</h3>
+          <p>Stand therefore, having your loins girt about with truth, <cite>Ephesians 6:14</cite></p>
+        </li>
+        <li class="card">
+          <div class="sprite"><canvas data-sprite="breastplate" data-scale="6" aria-hidden="true"></canvas></div>
+          <h3>Justice</h3>
+          <p>and having on the breastplate of justice, <cite>Ephesians 6:14</cite></p>
+        </li>
+        <li class="card">
+          <div class="sprite"><canvas data-sprite="boot" data-scale="6" aria-hidden="true"></canvas></div>
+          <h3>The Gospel of Peace</h3>
+          <p>And your feet shod with the preparation of the gospel of peace: <cite>Ephesians 6:15</cite></p>
+        </li>
+        <li class="card">
+          <div class="sprite"><canvas data-sprite="shield" data-scale="6" aria-hidden="true"></canvas></div>
+          <h3>Faith</h3>
+          <p>In all things taking the shield of faith, wherewith you may be able to extinguish all the fiery darts of the most wicked one. <cite>Ephesians 6:16</cite></p>
+        </li>
+        <li class="card">
+          <div class="sprite"><canvas data-sprite="helmet" data-scale="6" aria-hidden="true"></canvas></div>
+          <h3>Salvation</h3>
+          <p>And take unto you the helmet of salvation, <cite>Ephesians 6:17</cite></p>
+        </li>
+        <li class="card">
+          <div class="sprite"><canvas data-sprite="sword" data-scale="6" aria-hidden="true"></canvas></div>
+          <h3>The Word of God</h3>
+          <p>and the sword of the spirit (which is the word of God). <cite>Ephesians 6:17</cite></p>
+        </li>
+      </ul>
+      <p class="armour-intro" style="margin:22px 0 0">By all prayer and supplication praying at all times in the spirit; and in the same watching with all instance and supplication for all the saints. <cite>— Ephesians 6:18</cite></p>
+    </div>
+  </section>
+
+  <!-- ===================== TRANSMISSION ===================== -->
+  <section id="transmission" class="window dark" tabindex="-1" aria-labelledby="tx-h">
+    <h2 class="title" id="tx-h"><span aria-hidden="true">≡</span><span>Transmission</span><span aria-hidden="true">Transmit.DD</span></h2>
+    <div class="body">
+      <p class="status"><span>Channel:</span> <span class="chip" id="txChip">Not yet linked</span></p>
+      <div class="screen" id="screen">
+        <canvas id="noise" width="192" height="108" aria-hidden="true"></canvas>
+        <div class="slate" id="slate">
+          <b>PLEASE STAND BY</b>
+          <span id="slateText">The next transmission will be announced here.</span>
+        </div>
+      </div>
+      <h3 class="h3">Schedule</h3>
+      <ul class="sched" id="sched"></ul>
+      <div class="linkrow" id="txLinks"></div>
+    </div>
+  </section>
+
+  <!-- ===================== OFFICE ===================== -->
+  <section id="office" class="window" tabindex="-1" aria-labelledby="office-h">
+    <h2 class="title" id="office-h"><span aria-hidden="true">≡</span><span>Church Office</span><span aria-hidden="true">Office.DD</span></h2>
+    <div class="body">
+      <dl class="doc" id="doc"></dl>
+    </div>
+  </section>
+
+</main>
+
+<div class="wrap" style="padding-top:0">
+  <footer class="window" aria-label="Footer">
+    <div class="body">
+      <p class="blessing">“Grace be with all them who love our Lord Jesus Christ in incorruption. Amen.” — Ephesians 6:24</p>
+      <p>© <span id="year">2026</span> St. John the Evangelist &amp; St Brendan Catholic Church, South Africa.</p>
+      <p><small>Scripture: Douay-Rheims Bible (Challoner revision), public domain. Visual style is a tribute to TempleOS by Terry A. Davis (1969–2018); this site is not affiliated with it.</small></p>
+    </div>
+  </footer>
+</div>
+
+<script>
+(() => {
+'use strict';
+
+/* =====================================================================
+   EDIT THIS BLOCK — it is the only part you need to change.
+   Anything left empty shows as "to be announced" on the page.
+   ===================================================================== */
+const PARISH = {
+  priest: "",                    // e.g. "Fr. Firstname Surname"
+  address: "",                   // e.g. "12 Church Street, Town, 0000"
+  phone: "",                     // e.g. "012 345 6789"
+  email: "",                     // e.g. "office@example.org"
+  officeHours: [],               // e.g. ["Mon–Fri 08:00–13:00"]
+  masses: [],                    // e.g. ["Sunday 08:00", "Weekdays 06:30"]
+  confessions: [],               // e.g. ["Saturday 16:00–17:00"]
+
+  // Transmission (live stream). Fill ONE of these two:
+  youtubeVideoId: "",            // the part after v= in a YouTube link
+  youtubeChannelId: "",          // channel ID (starts with UC...) to always show your current live stream
+  transmissions: [],             // e.g. ["Sundays 08:00 — Holy Mass", "Daily 18:00 — Rosary"]
+  links: [                       // extra buttons under the stream
+    // { label: "Facebook", url: "https://facebook.com/yourpage" },
+    // { label: "YouTube",  url: "https://youtube.com/@yourchannel" },
+  ]
+};
+
+/* ---------- Scripture: Douay-Rheims (Challoner), public domain ---------- */
+const VERSES = [
+  {ref:"Ephesians 1:3", text:"Blessed be the God and Father of our Lord Jesus Christ, who hath blessed us with spiritual blessings in heavenly places, in Christ."},
+  {ref:"Ephesians 1:4", text:"As he chose us in him before the foundation of the world, that we should be holy and unspotted in his sight in charity."},
+  {ref:"Ephesians 2:4–5", text:"But God, who is rich in mercy, for his exceeding charity wherewith he loved us, even when we were dead in sins, hath quickened us together in Christ."},
+  {ref:"Ephesians 2:8–9", text:"For by grace you are saved through faith, and that not of yourselves, for it is the gift of God; not of works, that no man may glory."},
+  {ref:"Ephesians 2:10", text:"For we are his workmanship, created in Christ Jesus in good works, which God hath prepared that we should walk in them."},
+  {ref:"Ephesians 2:14", text:"For he is our peace, who hath made both one, and breaking down the middle wall of partition, the enmities in his flesh."},
+  {ref:"Ephesians 2:19", text:"Now therefore you are no more strangers and foreigners; but you are fellow citizens with the saints, and the domestics of God."},
+  {ref:"Ephesians 3:17–19", text:"That Christ may dwell by faith in your hearts; that being rooted and founded in charity, you may be able to comprehend, with all the saints, what is the breadth, and length, and height, and depth; to know also the charity of Christ, which surpasseth all knowledge, that you may be filled unto all the fulness of God."},
+  {ref:"Ephesians 4:1–3", text:"I, therefore, a prisoner in the Lord, beseech you that you walk worthy of the vocation in which you are called, with all humility and mildness, with patience, supporting one another in charity. Careful to keep the unity of the spirit in the bond of peace."},
+  {ref:"Ephesians 4:4–6", text:"One body and one Spirit; as you are called in one hope of your calling. One Lord, one faith, one baptism. One God and Father of all, who is above all, and through all, and in us all."},
+  {ref:"Ephesians 4:15", text:"But doing the truth in charity, we may in all things grow up in him who is the head, even Christ."},
+  {ref:"Ephesians 4:32", text:"And be ye kind one to another, merciful, forgiving one another, even as God hath forgiven you in Christ."},
+  {ref:"Ephesians 5:1–2", text:"Be ye therefore followers of God, as most dear children; and walk in love, as Christ also hath loved us, and hath delivered himself for us, an oblation and a sacrifice to God for an odour of sweetness."},
+  {ref:"Ephesians 5:8", text:"For you were heretofore darkness, but now light in the Lord. Walk then as children of the light."},
+  {ref:"Ephesians 5:19–20", text:"Speaking to yourselves in psalms, and hymns, and spiritual canticles, singing and making melody in your hearts to the Lord; giving thanks always for all things, in the name of our Lord Jesus Christ, to God and the Father."},
+  {ref:"Ephesians 6:10–11", text:"Finally, brethren, be strengthened in the Lord, and in the might of his power. Put you on the armour of God, that you may be able to stand against the deceits of the devil."},
+  {ref:"Ephesians 6:12", text:"For our wrestling is not against flesh and blood; but against principalities and powers, against the rulers of the world of this darkness, against the spirits of wickedness in the high places."},
+  {ref:"Ephesians 6:13", text:"Therefore take unto you the armour of God, that you may be able to resist in the evil day, and stand in all things perfect."},
+  {ref:"Ephesians 6:14–15", text:"Stand therefore, having your loins girt about with truth, and having on the breastplate of justice, and your feet shod with the preparation of the gospel of peace."},
+  {ref:"Ephesians 6:16", text:"In all things taking the shield of faith, wherewith you may be able to extinguish all the fiery darts of the most wicked one."},
+  {ref:"Ephesians 6:17", text:"And take unto you the helmet of salvation, and the sword of the spirit (which is the word of God)."},
+  {ref:"Ephesians 6:18", text:"By all prayer and supplication praying at all times in the spirit; and in the same watching with all instance and supplication for all the saints."},
+  {ref:"Ephesians 6:23", text:"Peace be to the brethren, and charity with faith, from God the Father, and the Lord Jesus Christ."}
+];
+
+/* ===================== END OF EDITABLE BLOCK ===================== */
+
+const TZ = 'Africa/Johannesburg';
+const REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (id) => document.getElementById(id);
+
+/* ---------- Pixel sprites (16-colour palette) ---------- */
+const PAL = {K:'#000000',B:'#0000AA',G:'#00AA00',C:'#00AAAA',R:'#AA0000',P:'#AA00AA',N:'#AA5500',L:'#AAAAAA',
+             D:'#555555',b:'#5555FF',g:'#55FF55',c:'#55FFFF',r:'#FF5555',p:'#FF55FF',Y:'#FFFF55',W:'#FFFFFF'};
+const SPRITES = {
+  cross:[
+    "...NNNNN...",
+    "...NWYYN...",
+    "...NWYYN...",
+    "NNNNWYYNNNN",
+    "NWWWWWWWWWN",
+    "NYYYYYYYYYN",
+    "NYYYYYYYYYN",
+    "NNNNWYYNNNN",
+    "...NWYYN...",
+    "...NWYYN...",
+    "...NWYYN...",
+    "...NWYYN...",
+    "...NWYYN...",
+    "...NWYYN...",
+    "...NWYYN...",
+    "...NNNNN..."
+  ],
+  shield:[
+    "NNNNNNNNNNN",
+    "NBBBBWBBBBN",
+    "NBBBBWBBBBN",
+    "NWWWWWWWWWN",
+    "NBBBBWBBBBN",
+    "NBBBBWBBBBN",
+    "NBBBBWBBBBN",
+    ".NBBBWBBBN.",
+    ".NBBBWBBBN.",
+    "..NBBWBBN..",
+    "...NBWBN...",
+    "....NWN....",
+    ".....N....."
+  ],
+  sword:[
+    "...L...",
+    "..WLD..","..WLD..","..WLD..","..WLD..","..WLD..","..WLD..","..WLD..","..WLD..","..WLD..",
+    "YYYYYYY",
+    "..NNN..","..NNN..","..NNN..",
+    ".YYYYY.",
+    "..YYY.."
+  ],
+  helmet:[
+    "....RRR....",
+    "...LLLLL...",
+    "..LWWWWWL..",
+    ".LWWLLLLLD.",
+    ".LWLLLLLLD.",
+    "LLLLLLLLLLD",
+    "LLKKKKKKKLD",
+    "LLKKKKKKKLD",
+    "LLLLLLLLLLD",
+    "DLL.....LLD",
+    "DD.......DD"
+  ],
+  breastplate:[
+    ".NNN...NNN.",
+    ".NLN...NLN.",
+    "NNLLNNNLLNN",
+    "NLLLLLLLLLN",
+    "NLWWLLLLLDN",
+    "NLWLLLLLLDN",
+    "NLLLLLLLLDN",
+    ".NLLLLLLDN.",
+    "..NLLLLDN..",
+    "...NNNNN..."
+  ],
+  belt:[
+    "NNNNNNNNNNN",
+    "NNNNYYYNNNN",
+    "NNNNYKYNNNN",
+    "NNNNYYYNNNN",
+    "NNNNNNNNNNN"
+  ],
+  boot:[
+    "KKKK.......",
+    "KNNK.......",
+    "KNNK.......",
+    "KNNKKKKK...",
+    "KNNNNNNNK..",
+    "KKKKKKKKKK."
+  ]
+};
+function drawSprite(cv){
+  const rows = SPRITES[cv.dataset.sprite]; if(!rows) return;
+  const w = Math.max(...rows.map(r => r.length)), h = rows.length;
+  cv.width = w; cv.height = h;
+  const scale = +cv.dataset.scale || 4;
+  cv.style.width = (w*scale)+'px'; cv.style.height = (h*scale)+'px';
+  const ctx = cv.getContext('2d');
+  rows.forEach((row,y)=>{ for(let x=0;x<row.length;x++){ const c = PAL[row[x]]; if(c){ ctx.fillStyle=c; ctx.fillRect(x,y,1,1); } } });
+}
+document.querySelectorAll('canvas[data-sprite]').forEach(drawSprite);
+
+/* ---------- Date ---------- */
+$('year').textContent = new Date().getFullYear();
+$('today').textContent = new Intl.DateTimeFormat('en-ZA',{timeZone:TZ,weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(new Date());
+
+/* ---------- The Word: verse of the day + draw a verse ---------- */
+function dayIndex(){
+  const key = new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  const [y,m,d] = key.split('-').map(Number);
+  return Math.floor(Date.UTC(y,m-1,d)/86400000) % VERSES.length;
+}
+let current = dayIndex(), timer = null;
+const vText=$('verseText'), vRef=$('verseRef'), vSr=$('verseSr'), live=$('verseLive');
+
+function setVerse(i, animate){
+  current = i;
+  const v = VERSES[i];
+  clearInterval(timer);
+  vSr.textContent = v.text + ' ' + v.ref;
+  vRef.textContent = '— ' + v.ref;
+  if(!animate || REDUCED){ vText.textContent = v.text; vText.classList.remove('typing'); return; }
+  let n = 0; vText.textContent = ''; vText.classList.add('typing');
+  timer = setInterval(()=>{
+    n += 2; vText.textContent = v.text.slice(0,n);
+    if(n >= v.text.length){ clearInterval(timer); vText.classList.remove('typing'); }
+  }, 16);
+}
+
+function drawVerse(){
+  live.setAttribute('aria-live','polite');
+  let i; do { i = Math.floor(Math.random()*VERSES.length); } while(i === current && VERSES.length > 1);
+  setVerse(i, true);
+}
+$('drawBtn').addEventListener('click', drawVerse);
+setVerse(current, false);
+
+/* ---------- Transmission ---------- */
+const embedSrc = PARISH.youtubeVideoId
+  ? 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(PARISH.youtubeVideoId)
+  : PARISH.youtubeChannelId
+    ? 'https://www.youtube-nocookie.com/embed/live_stream?channel=' + encodeURIComponent(PARISH.youtubeChannelId)
+    : '';
+const screen = $('screen');
+if(embedSrc){
+  const f = document.createElement('iframe');
+  f.src = embedSrc; f.title = 'Parish transmission';
+  f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share';
+  f.allowFullscreen = true; f.loading = 'lazy'; f.referrerPolicy = 'strict-origin-when-cross-origin';
+  screen.replaceChildren(f);
+  $('txChip').textContent = 'Open'; $('txChip').classList.add('on');
+}else{
+  // Static (TV snow) while no stream is linked
+  const cv = $('noise'), ctx = cv.getContext('2d'), img = ctx.createImageData(cv.width, cv.height);
+  const px = new Uint32Array(img.data.buffer);
+  const shades = [0xFF000000,0xFF555555,0xFFAAAAAA,0xFFFFFFFF];
+  const frame = () => { for(let i=0;i<px.length;i++){ px[i] = shades[(Math.random()*4)|0]; } ctx.putImageData(img,0,0); };
+  frame();
+  let run = null;
+  const start = () => { if(!run && !REDUCED) run = setInterval(frame, 120); };
+  const stop  = () => { clearInterval(run); run = null; };
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? start() : stop())).observe(screen);
+  }else{ start(); }
+  if(PARISH.transmissions.length){ $('slateText').textContent = 'Next: ' + PARISH.transmissions[0]; }
+}
+const sched = $('sched');
+if(PARISH.transmissions.length){
+  PARISH.transmissions.forEach(t => { const li = document.createElement('li'); li.textContent = t; sched.appendChild(li); });
+}else{
+  const li = document.createElement('li'); li.textContent = 'Schedule to be announced.'; sched.appendChild(li);
+}
+PARISH.links.filter(l => l && l.url).forEach(l => {
+  const a = document.createElement('a'); a.className = 'btn'; a.href = l.url; a.textContent = l.label || l.url;
+  a.target = '_blank'; a.rel = 'noopener'; $('txLinks').appendChild(a);
+});
+
+/* ---------- Church office ---------- */
+const asList = (v) => Array.isArray(v) ? v.filter(Boolean) : (v ? [v] : []);
+const OFFICE = [
+  ['Parish priest', asList(PARISH.priest)],
+  ['Masses', asList(PARISH.masses)],
+  ['Confessions', asList(PARISH.confessions)],
+  ['Office hours', asList(PARISH.officeHours)],
+  ['Telephone', asList(PARISH.phone), v => 'tel:' + v.replace(/[^+\d]/g,'')],
+  ['Email', asList(PARISH.email), v => 'mailto:' + v],
+  ['Address', asList(PARISH.address)]
+];
+const doc = $('doc');
+OFFICE.forEach(([label, values, href]) => {
+  const row = document.createElement('div'); row.className = 'row';
+  const dt = document.createElement('dt'); dt.textContent = label;
+  const dd = document.createElement('dd');
+  if(!values.length){
+    const s = document.createElement('span'); s.className = 'tba'; s.textContent = 'to be announced'; dd.appendChild(s);
+  }else{
+    values.forEach(v => {
+      const s = document.createElement('span');
+      if(href){ const a = document.createElement('a'); a.href = href(v); a.textContent = v; s.appendChild(a); }
+      else s.textContent = v;
+      dd.appendChild(s);
+    });
+  }
+  row.append(dt, dd); doc.appendChild(row);
+});
+
+})();
+</script>
+</body>
+</html>
